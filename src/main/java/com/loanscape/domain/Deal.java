@@ -50,5 +50,6 @@ public class Deal {
     public void setStatus(DealStatus status) { this.status = status; }
 
     public void setId(@NotNull Long aLong) {
+
     }
 }
