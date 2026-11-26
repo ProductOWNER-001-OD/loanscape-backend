@@ -1,7 +1,9 @@
 package com.loanscape.domain;
 
 import jakarta.persistence.*;
-        import java.math.BigDecimal;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,4 +48,7 @@ public class Deal {
     public void setCurrency(String currency) { this.currency = currency; }
     public void setAmount(BigDecimal amount) { this.amount = amount; }
     public void setStatus(DealStatus status) { this.status = status; }
+
+    public void setId(@NotNull Long aLong) {
+    }
 }

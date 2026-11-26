@@ -1,4 +1,3 @@
-
 package com.loanscape.service;
 
 import com.loanscape.domain.Counterparty;

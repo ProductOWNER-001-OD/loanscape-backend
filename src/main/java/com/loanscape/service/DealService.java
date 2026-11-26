@@ -58,13 +58,11 @@ public class DealService {
 
         Counterparty borrower = counterpartyRepository
                 .findById(deal.getBorrower().getId())
-                .orElseThrow(() ->
-                        new ResourceNotFoundException("Emprunteur introuvable"));
+                .orElseThrow(() -> new ResourceNotFoundException("Borrower not found"));
 
-        if (borrower.getType() != CounterpartyType.BORROWER &&
-                borrower.getType() != CounterpartyType.BOTH) {
-            throw new BusinessException(
-                    "La contrepartie sélectionnée n'est pas un emprunteur");
+        if (borrower.getType() != CounterpartyType.BORROWER
+                && borrower.getType() != CounterpartyType.BOTH) {
+            throw new BusinessException("Counterparty is not eligible as borrower");
         }
 
         deal.setBorrower(borrower);

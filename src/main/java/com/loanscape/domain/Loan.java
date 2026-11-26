@@ -48,6 +48,18 @@ public class Loan {
     public List<LoanParticipation> getParticipations() { return participations; }
     public List<FinancialEvent> getFinancialEvents() { return financialEvents; }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setParticipations(List<LoanParticipation> participations) {
+        this.participations = participations;
+    }
+
+    public void setFinancialEvents(List<FinancialEvent> financialEvents) {
+        this.financialEvents = financialEvents;
+    }
+
     public void setDeal(Deal deal) { this.deal = deal; }
     public void setTranche(String tranche) { this.tranche = tranche; }
     public void setPrincipal(BigDecimal principal) { this.principal = principal; }
