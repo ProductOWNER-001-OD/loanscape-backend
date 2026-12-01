@@ -1,67 +1,28 @@
-name: LOANSCAPE - CI/CD
+release:
+  name: Publish GitHub Release
+  needs: build
+  if: startsWith(github.ref, 'refs/tags/v')
+  runs-on: ubuntu-latest
 
-on:
-  push:
-    branches:
-      - main
-    tags:
-      - 'v*'
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch:
+  permissions:
+    contents: write
 
-permissions:
-  contents: read
+  steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
 
-jobs:
-  build-and-test:
-    name: Build and Test
-    runs-on: ubuntu-latest
+    - name: Download JAR
+      uses: actions/download-artifact@v4
+      with:
+        name: loanscape-backend
+        path: release
 
-    steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
-
-      - name: Setup Java 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
-
-      - name: Build and run tests
-        run: mvn -B clean verify
-
-      - name: Upload executable JAR
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: loanscape-backend
-          path: target/*.jar
-          if-no-files-found: error
-          retention-days: 7
-
-  release:
-    name: Publish Backend Release
-    needs: build-and-test
-    if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-
-    permissions:
-      contents: write
-
-    steps:
-      - name: Download executable JAR
-        uses: actions/download-artifact@v4
-        with:
-          name: loanscape-backend
-          path: deploy
-
-      - name: Publish GitHub Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release create "$GITHUB_REF_NAME" deploy/*.jar \
-            --title "LOANSCAPE Backend $GITHUB_REF_NAME" \
-            --generate-notes
+    - name: Create GitHub Release
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        gh release create "$GITHUB_REF_NAME" release/*.jar \
+          --title "LOANSCAPE Backend $GITHUB_REF_NAME" \
+          --generate-notes
