@@ -7,5 +7,7 @@ import java.util.Optional;
 // LoanRepository.java
 public interface LoanRepository extends JpaRepository<Loan, Long> {
     List<Loan> findByDealId(Long dealId);
+
+    boolean existsByDealId(Long dealId);
 }
 

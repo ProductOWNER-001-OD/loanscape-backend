@@ -8,4 +8,5 @@ import java.util.List;
 public interface FinancialEventRepository
         extends JpaRepository<FinancialEvent, Long> {
     List<FinancialEvent> findByLoanId(Long loanId);
+    boolean existsByLoanId(Long loanId);
 }

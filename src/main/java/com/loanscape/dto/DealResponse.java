@@ -1,7 +1,7 @@
-
 package com.loanscape.dto;
 
 import com.loanscape.domain.DealStatus;
+
 import java.math.BigDecimal;
 
 public record DealResponse(

@@ -11,4 +11,6 @@ public interface LoanParticipationRepository
         extends JpaRepository<LoanParticipation, Long> {
     List<LoanParticipation> findByLoanId(Long loanId);
     List<LoanParticipation> findByLenderId(Long lenderId);
+    boolean existsByLoanId(Long loanId);
+    boolean existsByLoanIdAndLenderId(Long loanId, Long lenderId);
 }

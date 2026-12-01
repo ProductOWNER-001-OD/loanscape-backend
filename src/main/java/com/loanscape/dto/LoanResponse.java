@@ -1,4 +1,3 @@
-
 package com.loanscape.dto;
 
 import java.math.BigDecimal;

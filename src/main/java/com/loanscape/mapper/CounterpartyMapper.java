@@ -3,12 +3,12 @@ package com.loanscape.mapper;
 import com.loanscape.domain.Counterparty;
 import com.loanscape.dto.CounterpartyRequest;
 import com.loanscape.dto.CounterpartyResponse;
+import org.springframework.stereotype.Component;
 
-public final class CounterpartyMapper {
+@Component
+public class CounterpartyMapper {
 
-    private CounterpartyMapper() {}
-
-    public static Counterparty toEntity(CounterpartyRequest request) {
+    public Counterparty toEntity(CounterpartyRequest request) {
         Counterparty entity = new Counterparty();
         entity.setName(request.name());
         entity.setLei(request.lei());
@@ -17,7 +17,7 @@ public final class CounterpartyMapper {
         return entity;
     }
 
-    public static CounterpartyResponse toResponse(Counterparty entity) {
+    public CounterpartyResponse toResponse(Counterparty entity) {
         return new CounterpartyResponse(
                 entity.getId(),
                 entity.getName(),

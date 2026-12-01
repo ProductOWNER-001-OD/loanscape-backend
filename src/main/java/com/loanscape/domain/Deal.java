@@ -49,7 +49,8 @@ public class Deal {
     public void setAmount(BigDecimal amount) { this.amount = amount; }
     public void setStatus(DealStatus status) { this.status = status; }
 
-    public void setId(@NotNull Long aLong) {
-
+    public void setId(@NotNull Long id) {
+        this.id = id;
     }
+
 }

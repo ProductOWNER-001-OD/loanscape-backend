@@ -30,46 +30,61 @@ class FinancialEventServiceTest {
     @InjectMocks
     private FinancialEventService service;
 
+
     @Test
     void shouldCreateFinancialEvent() {
+
         Loan loan = new Loan();
+        loan.setId(1L);
         loan.setCurrency("EUR");
 
         FinancialEvent event = new FinancialEvent();
+        event.setLoan(loan);
         event.setEventType("INTEREST_PAYMENT");
-        event.setAmount(new BigDecimal("1250.00"));
-        event.setEventDate(LocalDate.of(2026, 10, 15));
-        event.setCurrency("eur");
+        event.setAmount(new BigDecimal("1500.00"));
+        event.setCurrency("EUR");
+        event.setEventDate(LocalDate.now());
+        event.setDescription("Interest payment");
 
-        when(loanRepository.findById(1L)).thenReturn(Optional.of(loan));
+        when(loanRepository.findById(1L))
+                .thenReturn(Optional.of(loan));
+
         when(eventRepository.save(any(FinancialEvent.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
-        FinancialEvent result = service.create(event, 1L);
+        FinancialEvent result = service.create(event);
 
+        assertNotNull(result);
         assertEquals("EUR", result.getCurrency());
-        assertSame(loan, result.getLoan());
+        assertEquals(new BigDecimal("1500.00"), result.getAmount());
+
         verify(eventRepository).save(event);
     }
 
+
     @Test
     void shouldRejectCurrencyDifferentFromLoanCurrency() {
+
         Loan loan = new Loan();
+        loan.setId(1L);
         loan.setCurrency("EUR");
 
         FinancialEvent event = new FinancialEvent();
+        event.setLoan(loan);
         event.setEventType("INTEREST_PAYMENT");
-        event.setAmount(new BigDecimal("100"));
-        event.setEventDate(LocalDate.now());
+        event.setAmount(new BigDecimal("1500.00"));
         event.setCurrency("USD");
+        event.setEventDate(LocalDate.now());
 
-        when(loanRepository.findById(1L)).thenReturn(Optional.of(loan));
+        when(loanRepository.findById(1L))
+                .thenReturn(Optional.of(loan));
 
         assertThrows(
                 BusinessException.class,
-                () -> service.create(event, 1L)
+                () -> service.create(event)
         );
 
         verify(eventRepository, never()).save(any());
     }
+
 }

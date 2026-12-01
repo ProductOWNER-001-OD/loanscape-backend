@@ -4,26 +4,22 @@ import com.loanscape.domain.Counterparty;
 import com.loanscape.domain.Deal;
 import com.loanscape.dto.DealRequest;
 import com.loanscape.dto.DealResponse;
+import org.springframework.stereotype.Component;
 
-public final class DealMapper {
+@Component
+public class DealMapper {
 
-    private DealMapper() {}
-
-    public static Deal toEntity(DealRequest request) {
+    public Deal toEntity(DealRequest request, Counterparty borrower) {
         Deal deal = new Deal();
         deal.setReference(request.reference());
+        deal.setBorrower(borrower);
         deal.setCurrency(request.currency());
         deal.setAmount(request.amount());
         deal.setStatus(request.status());
-
-        Counterparty borrower = new Counterparty();
-        borrower.setId(request.borrowerId());
-        deal.setBorrower(borrower);
-
         return deal;
     }
 
-    public static DealResponse toResponse(Deal deal) {
+    public DealResponse toResponse(Deal deal) {
         return new DealResponse(
                 deal.getId(),
                 deal.getReference(),

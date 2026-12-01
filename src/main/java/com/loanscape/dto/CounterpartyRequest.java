@@ -3,13 +3,19 @@ package com.loanscape.dto;
 import com.loanscape.domain.CounterpartyType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 public record CounterpartyRequest(
-        @NotBlank String name,
+        @NotBlank
+        @Size(max = 200)
+        String name,
+
+        @Size(max = 20)
         String lei,
-        @NotNull CounterpartyType type,
-        @Pattern(regexp = "^[A-Za-z]{2}$",
-                message = "Country code must contain 2 letters")
+
+        @NotNull
+        CounterpartyType type,
+
+        @Size(min = 2, max = 2)
         String countryCode
 ) {}

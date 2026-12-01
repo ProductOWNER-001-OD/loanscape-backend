@@ -5,30 +5,27 @@ import com.loanscape.domain.Loan;
 import com.loanscape.domain.LoanParticipation;
 import com.loanscape.dto.LoanParticipationRequest;
 import com.loanscape.dto.LoanParticipationResponse;
+import org.springframework.stereotype.Component;
 
-public final class LoanParticipationMapper {
+@Component
+public class LoanParticipationMapper {
 
-    private LoanParticipationMapper() {}
+    public LoanParticipation toEntity(
+            LoanParticipationRequest request,
+            Loan loan,
+            Counterparty lender) {
 
-    public static LoanParticipation toEntity(LoanParticipationRequest request) {
         LoanParticipation participation = new LoanParticipation();
-
-        Loan loan = new Loan();
-        loan.setId(request.loanId());
-
-        Counterparty lender = new Counterparty();
-        lender.setId(request.lenderId());
-
         participation.setLoan(loan);
         participation.setLender(lender);
         participation.setCommitmentAmount(request.commitmentAmount());
         participation.setAllocatedAmount(request.allocatedAmount());
-
         return participation;
     }
 
-    public static LoanParticipationResponse toResponse(
+    public LoanParticipationResponse toResponse(
             LoanParticipation participation) {
+
         return new LoanParticipationResponse(
                 participation.getId(),
                 participation.getLoan().getId(),

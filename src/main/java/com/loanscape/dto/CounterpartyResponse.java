@@ -1,3 +1,4 @@
+
 package com.loanscape.dto;
 
 import com.loanscape.domain.CounterpartyType;

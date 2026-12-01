@@ -36,6 +36,7 @@ public class LoanParticipationService {
 
     public LoanParticipation create(LoanParticipation participation) {
 
+
         if (participation.getLoan() == null ||
                 participation.getLoan().getId() == null) {
             throw new BusinessException("Loan obligatoire");
@@ -60,6 +61,12 @@ public class LoanParticipationService {
                 lender.getType() != CounterpartyType.BOTH) {
             throw new BusinessException(
                     "La contrepartie n'est pas un prêteur");
+        }
+
+        if (participationRepository.existsByLoanIdAndLenderId(
+                loan.getId(), lender.getId())) {
+            throw new BusinessException(
+                    "This lender already participates in this loan");
         }
 
         BigDecimal commitment = participation.getCommitmentAmount();
