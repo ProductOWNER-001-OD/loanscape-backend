@@ -1,0 +1,19 @@
+$kind: http-request
+name: https://turbo-zebra-6xpvq56697wfj4v-8081.app.github.dev/api/counterparties
+description: ""
+url: https://turbo-zebra-6xpvq56697wfj4v-8081.app.github.dev/api/counterparties
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"name\": \"Borrower Example\",\r
+
+    \  \"lei\": \"12345678901234567890\",\r
+
+    \  \"type\": \"BORROWER\",\r
+
+    \  \"countryCode\": \"FR\"\r
+
+    }"
+order: 1000
