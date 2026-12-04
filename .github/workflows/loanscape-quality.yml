@@ -52,6 +52,7 @@ jobs:
           retention-days: 7
 
       # 5. SonarQube Cloud Analysis
+
       - name: SonarQube Cloud Analysis
         if: ${{ github.ref_type != 'tag' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
         env:
@@ -61,12 +62,9 @@ jobs:
         run: |
           set -e
 
-          # Check required variables
-          test -n "$SONAR_TOKEN" || (echo "ERROR: SONAR_TOKEN is missing" && exit 1)
-          test -n "$SONAR_ORGANIZATION" || (echo "ERROR: SONAR_ORGANIZATION is missing" && exit 1)
-          test -n "$SONAR_PROJECT_KEY" || (echo "ERROR: SONAR_PROJECT_KEY is missing" && exit 1)
-
-          echo "Starting SonarQube Cloud analysis..."
+          test -n "$SONAR_TOKEN" || (echo "SONAR_TOKEN missing" && exit 1)
+          test -n "$SONAR_ORGANIZATION" || (echo "SONAR_ORGANIZATION missing" && exit 1)
+          test -n "$SONAR_PROJECT_KEY" || (echo "SONAR_PROJECT_KEY missing" && exit 1)
 
           mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.5.0.6356:sonar \
             -Dsonar.host.url=https://sonarcloud.io \
@@ -74,6 +72,7 @@ jobs:
             -Dsonar.projectKey="$SONAR_PROJECT_KEY" \
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
             -Dsonar.qualitygate.wait=true
+      
 
       # 6. Upload Spring Boot JAR
       - name: Upload Spring Boot JAR
